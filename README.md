@@ -1,348 +1,316 @@
-# AI Chat Client
+# AI 对话客户端 · AI Chat Client
 
-> 一个单文件、零后端、开箱即用的纯前端 AI 对话客户端。
+> 一个开箱即用的纯前端 AI 对话客户端 —— 单文件、零构建、兼容任意 OpenAI 格式接口，支持流式输出、多模态图片、Markdown 渲染、深度思考与网页搜索。
 
-[在线体验](https://ai-ol.pages.dev) · [开源仓库](https://github.com/xiaoovo663/AI-Chat-Client) · [MIT License](https://github.com/xiaoovo663/AI-Chat-Client/blob/main/LICENSE)
-
----
-
-## 📌 项目简介
-
-AI Chat Client 是一个面向个人用户的轻量级 AI 对话客户端。核心目标：
-
-- **无需安装**：不需要 Node.js、npm、构建工具或后端服务；
-- **无需部署后端**：浏览器直接请求你配置的 OpenAI 兼容接口；
-- **双击即用**：下载 `index.html` 后用浏览器打开即可对话；
-- **数据本地化**：API 配置与聊天记录保存在浏览器 `localStorage`；
-- **广泛兼容**：支持所有遵循 OpenAI API 规范的服务，包括云端 API 与本地模型。
-
-项目采用 MIT License 开源，可自由使用、修改与分发。
-
-> **同步状态**  
-> 在线体验版与开源仓库已完成功能同步。当前仓库包含多会话管理、对话导出、深色主题、Markdown 渲染增强、PWA / 离线启动、多 LLM Profile、上下文裁剪等增强能力。  
-> 若后续在线版短暂领先于仓库，会在 README 与 Release 中明确标注。
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](#-许可证)
+[![HTML](https://img.shields.io/badge/HTML-single--file-orange.svg)](#)
+[![OpenAI Compatible](https://img.shields.io/badge/API-OpenAI%20Compatible-10a37f.svg)](#)
+[![PWA](https://img.shields.io/badge/PWA-ready-5A0FC8.svg)](#)
+[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://xyq1018.dpdns.org)
 
 ---
 
-## ✨ 项目特性
+## 🔗 在线体验
 
-### 基础能力
+| | |
+| --- | --- |
+| **🌐 在线体验** | [xyq1018.dpdns.org](https://xyq1018.dpdns.org) |
+| **📮 问题反馈** | [admin@xyq1018.dpdns.org](mailto:admin@xyq1018.dpdns.org) |
 
-- **单文件分发**：核心仅一个 `index.html`，无需构建，下载后双击即可运行。
-- **OpenAI 接口兼容**：支持 OpenAI、DeepSeek、Moonshot、通义千问、One API、New API、本地 Ollama 等。
-- **流式输出**：支持 SSE 流式回复，呈现打字机效果。
-- **多模态图片上传**：支持图片上传与自动压缩，需搭配视觉模型使用。
-- **模型列表获取**：配置 API 后可尝试一键获取模型列表。
-- **参数调节**：支持 `temperature`、`top_p` 等常用生成参数。
-- **响应式界面**：适配桌面、平板与移动端。
-- **本地数据存储**：配置与聊天记录保存在浏览器 `localStorage`。
-- **无后端依赖**：不收集、不存储用户对话内容。
-- **MIT 开源**：可自由使用、修改与分发。
-
-### 增强能力
-
-- **多会话管理**：支持会话列表、切换与会话维护。
-- **对话导出**：支持导出对话内容，便于备份与分享。
-- **深色主题**：支持浅色 / 深色主题切换。
-- **Markdown 渲染增强**：改善代码块、列表、表格等内容的展示。
-- **PWA / 离线启动**：支持安装到桌面 / 主屏幕，并缓存应用外壳。
-- **多 LLM Profile**：支持保存多套 API 地址、Key 与参数组合，方便切换服务商。
-- **上下文裁剪 / 长对话优化**：对长对话上下文进行裁剪，降低 token 成本与超限风险。
+> 不想部署？直接打开在线体验地址即可使用。遇到 Bug 或有功能建议，欢迎邮件反馈或在 [Issues](../../issues) 中提出。
 
 ---
 
-## 🌐 在线体验与本地使用
+## 📖 项目简介
 
-### 在线体验
+这是一个**纯前端、无后端、单文件**的 AI 对话网页客户端。你只需要把 `index.html` 丢到任意静态服务器（GitHub Pages / Vercel / Nginx / 甚至本地双击），在侧边栏填上接口地址和 API Key，就能拥有一个功能完整的类 ChatGPT 聊天界面。
 
-直接访问：
-
-**https://ai-ol.pages.dev**
-
-无需安装。打开页面后进入设置，填写 API Base URL、API Key 与模型名称即可开始对话。
-
-> 在线体验版用于演示与快速试用。请勿在公共设备上保存长期使用的 API Key。
-
-### 本地使用
-
-1. 克隆仓库：
-
-   ```bash
-   git clone https://github.com/xiaoovo663/AI-Chat-Client.git
-   cd AI-Chat-Client
-   ```
-
-2. 双击打开 `index.html`，或使用浏览器打开该文件；
-
-3. 在设置中填写：
-
-   - API Base URL
-   - API Key
-   - 模型名称
-
-4. 保存配置后开始对话。
-
-> 部分服务商存在 CORS 限制，直接本地打开 `index.html` 可能无法请求 API。可部署到静态托管平台、使用支持跨域的服务商，或自建代理。
+所有对话数据、配置均保存在**浏览器本地**（IndexedDB / localStorage），不上传任何第三方服务器。
 
 ---
 
-## ⚙️ 配置说明
+## ✨ 功能特性
 
-| 配置项 | 是否必填 | 说明 | 示例 |
-| --- | :---: | --- | --- |
-| API Base URL | 是 | OpenAI 兼容接口地址 | `https://api.openai.com/v1` |
-| API Key | 通常是 | 服务商密钥；本地 Ollama 可留空或填任意值 | `sk-...` |
-| 模型名称 | 是 | 要调用的模型 ID | `gpt-4o-mini`、`deepseek-chat` |
-| temperature | 否 | 生成随机性，通常 0–2 | `0.7` |
-| top_p | 否 | 核采样参数，通常 0–1 | `1` |
+### 💬 对话能力
+- **流式输出（SSE）** — 逐字打字机效果，带闪烁光标动画
+- **随时停止生成** — 一键中断响应，中断内容自动保存
+- **智能超时保护** — 首字超时 120s、空闲超时 45s，自动中断并提示
+- **自动重试** — 遇到 `429` / `5xx` 自动指数退避重试（最多 2 次）
+- **多轮上下文** — 完整对话历史自动携带
 
-### 常见服务商示例
+### 🧠 模型与参数
+- 兼容**任意 OpenAI 格式接口**（DeepSeek / OpenAI / 各类中转 / 本地 Ollama 等）
+- 一键**拉取模型列表**，也支持手动输入模型 ID
+- 可调节 `temperature`、`top_p`、`max_tokens`
+- 自定义**系统提示词（System Prompt）**
 
-| 服务商 | API Base URL | 模型示例 |
-| --- | --- | --- |
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
-| DeepSeek | `https://api.deepseek.com` | `deepseek-chat` |
-| Ollama 本地 | `http://localhost:11434/v1` | `llama3.1` |
-| One API / New API | 你部署的网关地址，通常以 `/v1` 结尾 | 网关中配置的模型 ID |
+### 🖼️ 多模态支持
+- 支持上传**多张图片**（自动压缩至 1280px，JPEG 0.85）
+- 以 `image_url` 格式发送，需使用 **vision 多模态模型**
 
-> 不同服务商对路径、鉴权和参数支持不同，请以服务商文档为准。
+### 🔌 DeepSeek 专属能力
+- **深度思考**开关（`thinking: { type: 'enabled' }`）
+- **网页搜索**开关（`tools: [{ type: 'deepseek_web_search' }]`）
+- 自动回传 `reasoning_content` 思维链，保持搜索场景上下文正确
+- **DeepSeek 服务状态监控**面板（实时可用性 / 可用率，内置多代理容错）
 
----
+### 🎨 界面与体验
+- 🌗 **深色 / 浅色主题**，跟随系统 + 手动切换，localStorage 记忆
+- 📱 **响应式布局**，移动端抽屉式侧边栏
+- 🎭 **Markdown 渲染** — 标题、列表、表格、引用、链接
+- 💻 **代码高亮**（highlight.js）+ 一键复制按钮
+- 🔒 **滑块验证** 启动保护（Session 级，可选跳过）
+- 🍞 **Toast 轻提示** 全局反馈
 
-## 🧩 功能说明
+### 📦 数据管理
+- **IndexedDB** 存储会话与消息，自动降级 **localStorage**
+- 会话列表：新建 / 切换 / 删除
+- **导出为 Markdown** / **导出为 JSON**
+- 旧版本数据（`aiChatHistory`）自动迁移
 
-### 多会话管理
+### 🛡️ 安全
+- Markdown 经 **DOMPurify** 净化
+- DOMPurify 不可用时启用**内置降级清洗器**（过滤 script / on* / javascript: 等）
+- API Key 仅存本地，不经过任何中间服务
 
-支持创建、切换与维护多个会话。聊天记录保存在浏览器 `localStorage`，清除浏览器数据后会丢失，且不会跨设备同步。
-
-### 对话导出
-
-支持将对话导出为文本或 Markdown（以实际页面为准），便于备份、归档与分享。导出前请确认内容中不包含敏感信息。
-
-### 深色主题
-
-支持浅色 / 深色主题切换，主题偏好保存在本地浏览器。
-
-### Markdown 渲染增强
-
-改善代码块、列表、表格等内容的展示。AI 输出属于不可信内容，渲染时应做好转义与清洗，避免 XSS 风险。
-
-### PWA / 离线启动
-
-支持安装到桌面 / 主屏幕，并通过 Service Worker 缓存应用外壳。离线状态下可启动应用外壳，但 API 请求仍需网络。
-
-### 多 LLM Profile
-
-支持保存多套 API 地址、Key 与参数组合，方便在 OpenAI、DeepSeek、Ollama、One API 等服务商之间切换。
-
-### 上下文裁剪 / 长对话优化
-
-长对话时对上下文进行裁剪，降低 token 成本与超限风险。具体裁剪策略以实际实现为准，重要对话建议及时导出备份。
-
-### 图片上传
-
-图片上传需要：
-
-1. 选择支持视觉能力的模型；
-2. 服务商接口支持图片输入；
-3. 图片经过自动压缩后仍满足模型要求。
-
-> 图片会上传到你所配置的 API 服务商，不会上传到本项目服务器。请勿上传敏感图片。
+### ⚡ 其他
+- **PWA 支持**（`manifest.json` + `sw.js`）
+- **零构建**，无 Node.js、无打包工具
+- 全中文界面
 
 ---
 
-## 🧭 版本与开源说明
+## 🚀 快速开始
 
-当前在线体验版与开源仓库已完成功能同步：
+### 方式零：直接在线体验（推荐尝鲜）
 
-| 能力 | 开源仓库 | 在线体验版 | 说明 |
-| --- | :---: | :---: | --- |
-| 基础对话 / 流式输出 | ✅ | ✅ | 已同步 |
-| 图片上传 / 自动压缩 | ✅ | ✅ | 已同步 |
-| 模型列表获取 | ✅ | ✅ | 已同步 |
-| 参数调节 | ✅ | ✅ | 已同步 |
-| 多会话管理 | ✅ | ✅ | 已同步 |
-| 对话导出 | ✅ | ✅ | 已同步 |
-| 深色主题 | ✅ | ✅ | 已同步 |
-| Markdown 渲染增强 | ✅ | ✅ | 已同步 |
-| PWA / 离线启动 | ✅ | ✅ | 已同步 |
-| 多 LLM Profile | ✅ | ✅ | 已同步 |
-| 上下文裁剪 / 长对话优化 | ✅ | ✅ | 已同步 |
+👉 **<https://xyq1018.dpdns.org>**
 
-图例：✅ 已提供。
+无需任何配置，打开即用。
 
-### 同步策略
+### 方式一：本地直接打开
 
-- 在线体验版用于演示与快速试用；
-- 开源仓库提供可下载、可自行部署的源码；
-- 后续若在线版短暂领先，会在 README 与 Release 中明确标注；
-- 重要更新会通过 Release 说明变更内容；
-- 欢迎基于当前源码提交 Issue 与 PR。
-
----
-
-## 🛡️ 隐私与安全
-
-- API Key 与聊天记录仅保存在当前浏览器的 `localStorage`；
-- 本项目没有后端，不收集、不存储用户对话内容；
-- 对话请求由浏览器直接发送到你配置的 API 服务商；
-- 图片会上传到你所配置的 API 服务商；
-- 在公共电脑使用后，请及时清除浏览器数据；
-- 请勿将 API Key 提交到仓库、截图或公开分享；
-- AI 输出属于不可信内容，Markdown 渲染应做好转义与清洗，避免 XSS 风险。
-
----
-
-## 📦 部署指南
-
-本项目可部署在任意静态托管平台。
-
-### Cloudflare Pages
-
-1. 登录 Cloudflare Pages；
-2. 连接 GitHub 仓库，或直接上传静态文件；
-3. 构建命令留空；
-4. 输出目录填写项目根目录；
-5. 部署完成后访问分配的域名。
-
-### GitHub Pages
-
-1. 将项目推到仓库；
-2. 进入 Settings → Pages；
-3. 选择分支与根目录；
-4. 保存并等待部署。
-
-### Vercel / Netlify
-
-- Framework Preset 选择 Other；
-- Build Command 留空；
-- Output Directory 填写项目根目录；
-- 部署。
-
-### 静态文件服务器
-
-将 `index.html` 及 PWA 相关静态资源上传到任意静态服务器即可。建议使用 HTTPS，部分浏览器能力在非安全上下文中可能受限。
-
----
-
-## 🛠️ 技术栈与项目结构
-
-- HTML5
-- 原生 JavaScript
-- Tailwind CSS（CDN）
-- 浏览器 `localStorage`
-- Fetch API / SSE
-- PWA / Service Worker
-- 无后端、无数据库、无服务端依赖
-
-```text
-AI-Chat-Client/
-├── index.html      # 核心应用
-├── README.md       # 项目说明
-├── LICENSE         # MIT License
-└── docs/           # 可选文档目录
+```bash
+git clone https://github.com/<your-name>/<your-repo>.git
+cd <your-repo>
+# 直接双击 index.html，或使用任意静态服务器
 ```
 
-> 若 PWA 相关文件（如 manifest、Service Worker）存在，请一并部署，否则离线能力可能不完整。
+> ⚠️ 直接双击打开（`file://` 协议）时，浏览器会因 **CORS 跨域限制** 无法调用 API。
+> 建议使用本地服务器或部署上线。
+
+### 方式二：本地静态服务器
+
+```bash
+# Python 3
+python -m http.server 8080
+
+# 或 Node.js
+npx serve .
+
+# 或 VS Code 的 Live Server 插件
+```
+
+浏览器访问 `http://localhost:8080`。
+
+### 方式三：一键部署
+
+| 平台 | 说明 |
+| --- | --- |
+| **GitHub Pages** | 仓库 Settings → Pages → 选择分支 → 完成 |
+| **Vercel** | 导入仓库，框架选 `Other`，直接 Deploy |
+| **Netlify** | 拖拽项目文件夹到控制台即可 |
+| **Cloudflare Pages** | 连接仓库，构建命令留空 |
 
 ---
 
-## 📝 使用建议与已知限制
+## ⚙️ 使用说明
 
-- 部分服务商存在 CORS 限制，本地直接打开 `index.html` 可能无法请求 API；
-- 模型列表获取依赖服务商是否开放 `/models` 接口；
-- 图片上传依赖模型与服务商的视觉能力；
-- 聊天记录仅保存在当前浏览器，不跨设备同步；
-- PWA 离线仅缓存应用外壳，API 请求仍需网络；
-- 长对话会触发上下文裁剪，重要内容建议及时导出；
-- Tailwind CSS 通过 CDN 引入，首次加载需要网络；
-- 单文件架构在功能增多后会增加维护难度，后续会评估“开发多文件、发布单文件”的轻量构建方式。
+1. 打开页面，**向右拖动滑块**完成验证
+2. 点击左上角 ☰（移动端）或直接使用左侧边栏
+3. 填写 **接口地址** 与 **API Key**
+4. 点击 🔄 **获取模型列表**，或手动输入模型 ID
+5. 点击 **保存配置**
+6. 开始对话 🎉
 
----
+### 常见接口地址示例
 
-## 🗺️ 路线图
+| 服务 | 接口地址 |
+| --- | --- |
+| DeepSeek 官方 | `https://api.deepseek.com/v1` |
+| OpenAI 官方 | `https://api.openai.com/v1` |
+| 本地 Ollama | `http://localhost:11434/v1` |
+| 各类中转 | `https://your-proxy.com/v1` |
 
-- [x] 完成在线版增强功能与开源仓库同步
-- [ ] 补充版本号与 Release 说明
-- [ ] 完善 Markdown 渲染安全清洗
-- [ ] 增加核心逻辑测试用例
-- [ ] 完善 FAQ 与部署文档
-- [ ] 视情况支持中英文界面
-- [ ] 评估“开发时模块化、发布时单文件”的轻量构建流程
-- [ ] 持续优化长对话上下文管理与 token 成本
-- [ ] 完善 PWA 部署说明与离线能力
-
-> 路线图仅代表计划，实际进度以仓库提交与 Release 为准。
+> 地址末尾的 `/` 会被自动去除，请勿重复填写 `/chat/completions`。
 
 ---
 
-## 🤝 贡献指南
+## 🗂️ 配置项说明
 
-欢迎提交 Issue 与 Pull Request。
-
-- Bug 反馈请说明浏览器、操作系统、使用的服务商与复现步骤；
-- 功能建议请先描述使用场景与预期效果；
-- 请勿在 Issue 中粘贴真实 API Key、聊天隐私或敏感截图；
-- 提交代码时请保持“单文件可直接运行”的分发目标，不引入不必要的构建依赖；
-- 若引入第三方库，请说明体积影响与安全考虑；
-- 提交前请自测：配置保存、对话、流式输出、图片上传、模型列表、多会话、导出、主题切换、PWA 离线。
-
----
-
-## ❓ FAQ
-
-### Q1：在线版和开源仓库功能一致吗？
-
-当前已完成同步，功能基本一致。若后续在线版短暂领先，会在 README 与 Release 中标注。
-
-### Q2：本地打开 `index.html` 无法请求 API？
-
-部分服务商存在 CORS 限制。可尝试使用支持跨域的服务商、部署到静态托管平台、自建代理，或检查 Base URL 是否包含正确的 `/v1` 路径。
-
-### Q3：聊天记录存在哪里？
-
-保存在当前浏览器的 `localStorage`。清除浏览器数据后会丢失，且不会跨设备同步。
-
-### Q4：API Key 会上传到服务器吗？
-
-不会。本项目无后端，Key 仅保存在本地浏览器中。对话请求由浏览器直接发送到你配置的 API 服务商。
-
-### Q5：如何切换不同服务商？
-
-修改 API Base URL、API Key 与模型名称即可；也可使用多 LLM Profile 保存多套配置。
-
-### Q6：为什么获取模型列表失败？
-
-可能是服务商未开放 `/models` 接口、Key 权限不足、CORS 限制或 Base URL 路径不正确。手动填写模型名称即可。
-
-### Q7：图片上传失败怎么办？
-
-请确认当前模型支持视觉输入、服务商接口支持图片消息、图片大小与格式符合要求、网络与 CORS 正常。
-
-### Q8：在线版和本地版的数据互通吗？
-
-不互通。不同域名下的 `localStorage` 相互隔离，配置与聊天记录不会自动同步。
-
-### Q9：可以商用吗？
-
-项目基于 MIT License，可自由使用、修改与分发。使用第三方 API 时请遵守对应服务商的条款与计费规则。
-
-### Q10：如何清除本地数据？
-
-可在浏览器设置中清除该站点的存储数据，或在页面设置中删除配置与聊天记录。
+| 配置项 | 说明 | 默认值 |
+| --- | --- | --- |
+| 接口地址 | OpenAI 格式 Base URL | — |
+| API Key | 以 `Bearer` 方式发送，可为空 | — |
+| 模型 | 从接口拉取或手动输入 | — |
+| 系统提示词 | 作为首条 `system` 消息发送 | 空 |
+| temperature | 随机性，0 ~ 2 | `0.7` |
+| top_p | 核采样，0 ~ 1 | `0.9` |
+| max_tokens | 单次最大输出 token 数 | `1024` |
 
 ---
 
-## 📄 License
+## 📁 项目结构
 
-本项目基于 [MIT License](https://github.com/xiaoovo663/AI-Chat-Client/blob/main/LICENSE) 开源。
+```
+.
+├── index.html      # 主程序（全部逻辑与样式，单文件）
+├── manifest.json   # PWA 应用清单
+├── sw.js           # Service Worker（离线缓存）
+└── README.md       # 本文档
+```
+
+> 除 `index.html` 外，`manifest.json` 与 `sw.js` 均为可选项；
+> 缺少它们时应用依然可以完整运行，仅失去 PWA 安装与离线能力。
+
+---
+
+## 🧰 技术栈
+
+| 分类 | 技术 |
+| --- | --- |
+| 样式 | [Tailwind CSS](https://tailwindcss.com/)（CDN 版）+ 原生 CSS 变量主题系统 |
+| 图标 | [Font Awesome 4.7](https://fontawesome.com/) |
+| Markdown | [marked](https://marked.js.org/) |
+| 安全净化 | [DOMPurify](https://github.com/cure53/DOMPurify) |
+| 代码高亮 | [highlight.js](https://highlightjs.org/) |
+| 存储 | IndexedDB（主）/ localStorage（降级） |
+| 通信 | 原生 `fetch` + `ReadableStream` 解析 SSE |
+
+---
+
+## 🔐 数据与隐私
+
+- ✅ 所有配置（含 API Key）存储在浏览器 `localStorage`
+- ✅ 所有对话存储在浏览器 `IndexedDB`（不支持时降级 localStorage）
+- ✅ 无任何埋点、统计、上报
+- ✅ 无后端服务，请求直接从浏览器发往你填写的接口地址
+- ⚠️ 请勿在公共设备上保存 API Key
+- ⚠️ 服务状态面板会通过第三方公共 CORS 代理访问 `status.deepseek.com`
+
+---
+
+## ❓ FAQ / 已知限制
+
+<details>
+<summary><b>请求一直失败，提示 CORS / Failed to fetch？</b></summary>
+
+浏览器同源策略导致。请确认：
+1. 页面已部署到 `http(s)://` 而非 `file://`；
+2. 你的 API 服务端允许跨域（`Access-Control-Allow-Origin`）；
+3. 使用支持浏览器跨域的中转服务。
+</details>
+
+<details>
+<summary><b>图片发送失败？</b></summary>
+
+图片输入必须使用支持视觉的模型（vision / 多模态）。普通文本模型会直接报错。
+</details>
+
+<details>
+<summary><b>深度思考和网页搜索没生效？</b></summary>
+
+这两个参数遵循 DeepSeek 的接口约定：
+- 深度思考：`thinking: { type: 'enabled' }`
+- 网页搜索：`tools: [{ type: 'deepseek_web_search' }]`
+
+使用第三方中转或其他厂商接口时，参数可能不被识别，请以服务商文档为准。
+</details>
+
+<details>
+<summary><b>刷新后要重新验证滑块？</b></summary>
+
+验证状态保存在 `sessionStorage`，关闭标签页即失效。这是刻意设计。
+</details>
+
+<details>
+<summary><b>对话数据会丢吗？</b></summary>
+
+数据存在浏览器本地。清理浏览器数据、使用无痕模式、更换设备都会导致数据丢失。
+请善用 **导出 JSON / Markdown** 功能做备份。
+</details>
+
+<details>
+<summary><b>支持哪些浏览器？</b></summary>
+
+推荐 Chrome / Edge / Firefox / Safari 的**最新两个大版本**。
+需支持 `fetch` + `ReadableStream` + `AbortController`（IE 不支持）。
+</details>
+
+---
+
+## 🤝 贡献与反馈
+
+欢迎 Issue、PR 与邮件反馈！
+
+- 🐛 **Bug / 功能建议**：[GitHub Issues](../../issues)
+- 📮 **邮件反馈**：[admin@xyq1018.dpdns.org](mailto:admin@xyq1018.dpdns.org)
+- 🌐 **在线体验**：[xyq1018.dpdns.org](https://xyq1018.dpdns.org)
+
+贡献流程：
+
+1. Fork 本仓库
+2. 创建分支：`git checkout -b feature/your-feature`
+3. 提交更改：`git commit -m 'feat: add something'`
+4. 推送分支：`git push origin feature/your-feature`
+5. 提交 Pull Request
+
+提交前请确保不引入构建依赖，保持「单文件、零构建」的核心特性。
+
+---
+
+## 📄 许可证
+
+本项目基于 [MIT License](https://opensource.org/licenses/MIT) 开源。
+
+```
+MIT License
+
+Copyright (c) 2025 <Your Name>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ---
 
 ## ⚠️ 免责声明
 
-本项目仅用于学习与个人使用。AI 生成内容不保证准确性与完整性，请自行判断。使用第三方 API 时请遵守对应服务商的条款与计费规则。因使用本项目产生的任何直接或间接损失，作者不承担责任。
+本项目仅作为前端技术演示与个人学习使用，与 DeepSeek、OpenAI 等任何公司**无关联**。
+使用者需自行承担 API 调用产生的费用及数据合规责任。
+AI 生成内容仅供参考，请自行核实。
 
 ---
 
-如果这个项目对你有帮助，欢迎 Star ⭐
+<div align="center">
+
+**🌐 [在线体验](https://xyq1018.dpdns.org) · 📮 [问题反馈](mailto:admin@xyq1018.dpdns.org)**
+
+**如果这个项目对你有帮助，欢迎点一个 ⭐ Star！**
+
+</div>
