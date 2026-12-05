@@ -91,7 +91,7 @@
 ### 方式一：本地直接打开
 
 ```bash
-git clone https://github.com/<your-name>/<your-repo>.git
+git clone https://github.com/xiaoovo663/AI-Chat-Client.git
 cd <your-repo>
 # 直接双击 index.html，或使用任意静态服务器
 ```
@@ -126,7 +126,7 @@ npx serve .
 
 ## ⚙️ 使用说明
 
-1. 打开页面，**向右拖动滑块**完成验证
+1. 打开页面
 2. 点击左上角 ☰（移动端）或直接使用左侧边栏
 3. 填写 **接口地址** 与 **API Key**
 4. 点击 🔄 **获取模型列表**，或手动输入模型 ID
