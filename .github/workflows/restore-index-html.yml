@@ -1,0 +1,82 @@
+name: restore-index-html
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/restore-index-html.yml
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore intact source and apply style patch
+        run: |
+          git checkout 88833382a504e0bb0aa1bcd44df102d17e69c793 -- index.html
+          git apply <<'PATCH'
+          diff --git a/index.html b/index.html
+          index ec4711f..062408f 100644
+          --- a/index.html
+          +++ b/index.html
+          @@ -983,7 +983,7 @@
+           
+          		html.dark .status-overlay-header button:hover{ background: #334155; color: #f1f5f9; }
+           
+          -			/* ---- 新增：深度思考 / 网页搜索按钮激活态 ---- */
+          +			/* ---- 深度思考 / 网页搜索按钮激活态 ---- */
+           
+          			.thinking-toggle.active {
+           
+          @@ -1004,6 +1004,40 @@
+           			  color: #93c5fd !important;
+           
+          			}
+          +
+          +			/* ---- 样式优化：统一圆角、间距、阴影与移动端适配 ---- */
+          +
+          +			.panel{ border-radius: 16px; }
+          +
+          +			.field{ border-radius: 10px; }
+          +
+          +			.btn-primary, .btn-ghost{ border-radius: 12px; }
+          +
+          +			.icon-btn{ border-radius: 10px; }
+          +
+          +			.bubble{ border-radius: 18px; }
+          +
+          +			.composer{ border-radius: 20px; }
+          +
+          +			@media (max-width: 767px){
+          +
+          +			  #chatContainer{ padding-left: 12px; padding-right: 12px; }
+          +
+          +			  .composer{ padding: 6px; }
+          +
+          +			  .msg-col{ max-width: 100%; }
+          +
+          +			  .bubble{ font-size: 13.5px; }
+          +
+          +			  header .icon-btn{ width: 36px; height: 36px; }
+          +
+          +			}
+          +
+          +			@media (prefers-reduced-motion: reduce){
+          +
+          +			  *, *::before, *::after{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
+          +
+          +			}
+          		</style>
+          	</head>
+          	<body class="h-screen overflow-hidden">
+          PATCH
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git rm --quiet .github/workflows/restore-index-html.yml
+          git commit -m "style: restore full source and polish layout"
+          git push origin HEAD:main
